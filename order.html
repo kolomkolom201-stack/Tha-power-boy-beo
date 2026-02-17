@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .order-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #27ae60; text-align: center; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .confirm-btn { background: #27ae60; color: white; border: none; width: 100%; padding: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .back-link { display: block; text-align: center; margin-top: 15px; color: #666; text-decoration: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="order-box">
+    <h2>অর্ডার ফর্ম</h2>
+    <p style="text-align: center; font-size: 14px; color: #555;">আপনার তথ্য দিন</p>
+    
+    <input type="text" id="name" placeholder="আপনার নাম">
+    <input type="number" id="phone" placeholder="মোবাইল নম্বর">
+    <textarea id="address" placeholder="আপনার পূর্ণ ঠিকানা" rows="3"></textarea>
+    
+    <button class="confirm-btn" onclick="finishOrder()">অর্ডার কনফার্ম করুন</button>
+    
+    <a href="home.html" class="back-link">← হোম পেজে ফিরে যান</a>
+</div>
+
+<script>
+    function finishOrder() {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        
+        if(name === "" || phone === "") {
+            alert("মামা, নাম আর মোবাইল নম্বর অবশ্যই দাও!");
+        } else {
+            alert("ধন্যবাদ " + name + "! আপনার অর্ডারটি গ্রহণ করা হয়েছে।");
+            window.location.href = 'index.html'; // অর্ডার শেষ করে আবার হোমে পাঠাবে
+        }
+    }
+</script>
+
+</body>
+</html>
